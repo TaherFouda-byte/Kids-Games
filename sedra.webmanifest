@@ -1,0 +1,31 @@
+{
+  "name": "Sedra’s Unicorn Sky",
+  "short_name": "Unicorn Sky",
+  "id": "sedra.html",
+  "start_url": "sedra.html",
+  "scope": "sedra.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e4f3ff",
+  "theme_color": "#8fd0ff",
+  "icons": [
+    {
+      "src": "sedra-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sedra-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "sedra-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
