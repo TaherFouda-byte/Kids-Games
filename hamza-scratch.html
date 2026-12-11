@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Captain Hamza’s Game Maker Mission</title>
+<meta name="claude:search" content="A step-by-step guide for a child making a first game in Scratch: a rocket that follows the child’s finger on a tablet and catches crystals, keeps score and dodges rocks. Sixteen small steps with pictures of the blocks to build, a read-aloud button, tick boxes that save progress and ideas for making the game their own. Space theme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ecebff; --ink:#1c1a4a; --muted:#56538f; --panel:#ffffff; --line:#cfccf5; --space:#241f6b;
+  --sun:#ffcf33; --sun-deep:#d9a400; --mint:#2fd6ad; --idea:#fff4c7; --good:#0b8f70; --code:#f3f2ff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark; --bg:#12102e; --ink:#f1f0ff; --muted:#b3b0e6; --panel:#1f1c4d; --line:#3a3680; --space:#0b0922; --idea:#3a3410; --good:#5fe6c4; --code:#17143c; }
+}
+:root[data-theme="dark"]{ color-scheme:dark; --bg:#12102e; --ink:#f1f0ff; --muted:#b3b0e6; --panel:#1f1c4d; --line:#3a3680; --space:#0b0922; --idea:#3a3410; --good:#5fe6c4; --code:#17143c; }
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"Fredoka",ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif; font-size:1.125rem; line-height:1.45}
+main{max-width:36rem; margin:0 auto; padding:1.25rem 1rem 3rem}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0}
+button:focus-visible,summary:focus-visible{outline:4px solid #6cb6ff; outline-offset:3px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none !important}
+.hero{background:var(--space); color:#fff; border-radius:1.75rem; padding:1.2rem 1.2rem 1.3rem;
+  background-image:radial-gradient(2px 2px at 24px 30px,#fff 55%,transparent 60%),radial-gradient(1.5px 1.5px at 96px 72px,#cfd6ff 55%,transparent 60%),radial-gradient(2.5px 2.5px at 140px 22px,#ffe9a8 55%,transparent 60%),radial-gradient(1.5px 1.5px at 168px 118px,#fff 55%,transparent 60%);
+  background-size:190px 190px}
+.hero h1{font-size:2rem; font-weight:700; line-height:1.1}
+.hero p{margin-top:.4rem; color:#dcdaff}
+.bar{margin-top:.9rem; height:1.1rem; background:rgba(255,255,255,.2); border-radius:99px; overflow:hidden}
+.bar i{display:block; height:100%; background:var(--sun); border-radius:99px; transition:width .4s}
+.count{margin-top:.35rem; font-weight:600; color:#fff !important}
+details{margin-top:.8rem; background:var(--panel); border:2px solid var(--line); border-radius:1.25rem; padding:.65rem 1rem}
+summary{cursor:pointer; font-weight:600}
+details ul{margin:.5rem 0 0; padding-left:1.2rem} details li{margin-top:.3rem}
+.part{margin-top:1.8rem; font-size:1.5rem; font-weight:700}
+.part small{display:block; font-size:1rem; font-weight:500; color:var(--muted)}
+.step{margin-top:.8rem; background:var(--panel); border:2px solid var(--line); border-radius:1.4rem; padding:.9rem 1rem 1rem}
+.step.done{border-color:var(--mint)}
+.step-head{display:grid; grid-template-columns:2.6rem 1fr 2.8rem; gap:.6rem; align-items:start}
+.n{width:2.6rem; height:2.6rem; border-radius:50%; background:var(--space); color:#fff; font-weight:700; font-size:1.2rem; display:flex; align-items:center; justify-content:center}
+.step.done .n{background:var(--mint); color:#1c1a4a}
+.say{width:2.8rem; height:2.8rem; border-radius:50%; border:2px solid var(--line); font-size:1.2rem}
+.step p{font-size:1.15rem}
+.step p b{font-weight:600}
+.where{margin-top:.5rem; font-size:1rem; color:var(--muted)}
+.code{margin-top:.7rem; background:var(--code); border-radius:1rem; padding:.7rem; overflow-x:auto}
+.stack{display:inline-flex; flex-direction:column; align-items:flex-start; margin-right:1rem; vertical-align:top}
+.stack + .stack{margin-top:.6rem}
+.b{color:#fff; font-weight:600; font-size:.95rem; padding:.4rem .7rem; border-radius:.5rem; white-space:nowrap; margin-top:2px; display:inline-flex; align-items:center; gap:.3rem; border:1px solid rgba(0,0,0,.18)}
+.ev{background:#ffbf00; color:#3a2a00; border-radius:1.2rem 1.2rem .5rem .5rem; padding-top:.55rem}
+.mo{background:#4c97ff} .ct{background:#ffab19; color:#3a2a00} .se{background:#5cb1d6} .va{background:#ff8c1a} .lk{background:#9966ff} .so{background:#cf63cf} .op{background:#59c059}
+.c{display:inline-flex; flex-direction:column; align-items:flex-start; margin-top:2px}
+.c > .b{margin-top:0; border-radius:.5rem .5rem .5rem 0}
+.c > .in{border-left:1rem solid #ffab19; padding:1px 0 3px .1rem; min-height:1.6rem; display:flex; flex-direction:column; align-items:flex-start}
+.c > .end{width:5rem; height:.9rem; background:#ffab19; border-radius:0 .5rem .5rem .5rem; border:1px solid rgba(0,0,0,.18); border-top:0}
+.num{background:#fff; color:#1c1a4a; border-radius:99px; padding:0 .5rem; font-weight:600}
+.dd{background:rgba(0,0,0,.18); border-radius:.4rem; padding:0 .45rem}
+.bool{background:#5cb1d6; color:#fff; border-radius:.2rem; padding:.05rem .6rem; clip-path:polygon(.6rem 0,calc(100% - .6rem) 0,100% 50%,calc(100% - .6rem) 100%,.6rem 100%,0 50%); display:inline-flex; gap:.3rem; align-items:center}
+.bool.op{background:#59c059}
+.idea{margin-top:.7rem; background:var(--idea); border-radius:1rem; padding:.55rem .8rem; font-size:1.02rem}
+.tick{margin-top:.8rem; width:100%; border-radius:1rem; padding:.55rem; font-weight:700; background:var(--space); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.step.done .tick{background:transparent; color:var(--good); box-shadow:none; border:2px solid var(--mint)}
+.ideas{margin-top:.8rem; background:var(--panel); border:2px solid var(--line); border-radius:1.4rem; padding:.9rem 1rem}
+.ideas ul{margin:.4rem 0 0; padding-left:1.2rem} .ideas li{margin-top:.4rem}
+.badge{margin-top:1.5rem; text-align:center; background:var(--idea); border:4px double var(--sun-deep); border-radius:1.5rem; padding:1.4rem 1rem}
+.badge i{font-style:normal; font-size:3.4rem; line-height:1; display:block}
+.badge h2{font-size:1.7rem; margin-top:.3rem}
+.confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
+.confetti i{position:absolute; top:-24px; width:10px; height:16px; border-radius:3px; animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+@media (prefers-reduced-motion: reduce){ .bar i{transition:none} }
+@media print{ body{background:#fff; color:#000} .say,.tick,details{display:none !important} .step{break-inside:avoid} }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1 id="title"></h1>
+    <p id="lead"></p>
+    <div class="bar" aria-hidden="true"><i id="fill" style="width:0"></i></div>
+    <p class="count" id="count"></p>
+  </header>
+  <details>
+    <summary>For a grown-up: before you start</summary>
+    <ul>
+      <li>This version is for a tablet. On the tablet, open the Google Play Store, search for <b>Scratch</b> and install the free app from the Scratch Foundation. It does not work on phones.</li>
+      <li>Keep this guide open on a phone next to the tablet, or print it.</li>
+      <li>No account is needed. The app keeps the game on the tablet.</li>
+      <li>Sit with him for the first part, until he knows where the blocks are.</li>
+      <li>The colours of the blocks here match the colours in Scratch. If a picture or name looks a little different on the site, pick the closest one.</li>
+    </ul>
+  </details>
+  <div id="steps"></div>
+  <section class="badge" id="badge" hidden>
+    <i aria-hidden="true">🎮</i>
+    <h2 id="badgeTitle"></h2>
+    <p>You made a real game with real code. Show it to someone!</p>
+  </section>
+</main>
+<script>
+const NAME = "Hamza";
+const FLAG = "⚑";
+// code: ["ev"|"mo"|"va"|"lk"|"so", text]  or  ["c", text, [children]]
+// in text: (10) is a number or word you type, [right arrow] is a menu, <touching [Rocks]?> is a pointed block
+const PARTS = [
+  { name:"Get ready", sub:"Set up your stage.", steps:[
+    { t:"On the tablet, open the <b>Scratch</b> app and start a new project." },
+    { t:"Find the cat in the box under the stage. Tap it, then tap the little <b>✕</b> to delete it. Bye, cat!" },
+    { t:"Press the round <b>Choose a Sprite</b> button at the bottom right. Search <b>rocket</b> and pick <b>Rocketship</b>.",
+      where:"A sprite is a character in your game. If you cannot find Rocketship, pick any sprite you like." },
+    { t:"Next to it, press <b>Choose a Backdrop</b>. Pick <b>Stars</b>. Now you are in space!" } ] },
+  { name:"Fly your ship", sub:"Make the ship follow your finger.", steps:[
+    { t:"Tap your Rocketship. Open <b>Events</b> (yellow). Drag this block into the big empty space.",
+      code:[[["ev","when "+FLAG+" clicked"]]] },
+    { t:"Open <b>Control</b> (orange). Snap <b>forever</b> under the yellow block.",
+      code:[[["ev","when "+FLAG+" clicked"],["c","forever",[]]]],
+      idea:"“forever” is a loop, like Repeat. It does what is inside again and again." },
+    { t:"Open <b>Motion</b> (blue). Put the <b>glide</b> block inside forever. Change 1 to <b>0.3</b>. Then tap <b>random position</b> and pick <b>mouse-pointer</b>.",
+      code:[[["ev","when "+FLAG+" clicked"],["c","forever",[["mo","glide (0.3) secs to [mouse-pointer]"]]]]],
+      idea:"On a tablet, “mouse-pointer” means your finger. A smaller number makes the ship faster." },
+    { t:"Tap the green flag above the stage. Now touch the stage and move your finger. Your ship follows you! If the rocket is too big, find <b>Size</b> under the stage and change 100 to <b>50</b>." } ] },
+  { name:"Catch the crystal", sub:"A choice, just like your yellow block.", steps:[
+    { t:"Press <b>Choose a Sprite</b> again and pick <b>Crystal</b>." },
+    { t:"Tap the Crystal. Build this code for it.",
+      where:"Yellow blocks are in Events. Orange blocks are in Control. The light blue block is in Sensing. The blue block is in Motion.",
+      code:[[["ev","when "+FLAG+" clicked"],["c","forever",[["c","if <touching [Rocketship]?> then",[["mo","go to [random position]"]]]]]]],
+      idea:"“if” is a choice. The crystal jumps away only when your ship touches it." },
+    { t:"Tap the green flag. Fly into the crystal with your finger. It jumps away!" } ] },
+  { name:"Keep score", sub:"A variable is a box that remembers a number.", steps:[
+    { t:"Open <b>Variables</b> (orange). Press <b>Make a Variable</b>. Type <b>score</b> and press OK." },
+    { t:"Add two orange blocks to your Crystal code, so it looks like this.",
+      code:[[["ev","when "+FLAG+" clicked"],["va","set [score] to (0)"],["c","forever",[["c","if <touching [Rocketship]?> then",[["va","change [score] by (1)"],["mo","go to [random position]"]]]]]]],
+      idea:"The game starts at 0. Every crystal adds 1. Look at the top of the stage to see your score!" } ] },
+  { name:"Add danger", sub:"Every good game needs something to dodge.", steps:[
+    { t:"Choose a Sprite again and pick <b>Rocks</b>. Tap the Rocks and build this.",
+      code:[[["ev","when "+FLAG+" clicked"],["c","forever",[["mo","glide (2) secs to [random position]"]]]]] },
+    { t:"Tap your Rocketship again. Add this new code next to its other code.",
+      where:"The purple block is in Looks. “stop all” is in Control.",
+      code:[[["ev","when "+FLAG+" clicked"],["c","forever",[["c","if <touching [Rocks]?> then",[["lk","say (Game over!) for (2) seconds"],["ct","stop [all]"]]]]]]] },
+    { t:"Tap the green flag and play your game! Can you catch 10 crystals?" } ] }
+];
+const IDEAS = [
+  "Make the rocks faster: in the Rocks code, change the 2 in “glide” to 1.",
+  "Add more crystals: press and hold the Crystal, then choose duplicate.",
+  "Add a sound: open Sound (pink) and put “start sound” inside the crystal’s “if”.",
+  "Make a win: inside the crystal’s “if”, add another “if”. Use the green “=” block from Operators to check if score = 10, then say “You win!”.",
+  "Draw your own ship: tap your sprite, then open the Costumes tab."
+];
+
+const $ = id => document.getElementById(id), KEY = "hamza-scratch-v1";
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { done = {}; }
+let prefs = { voice:true, sound:true, voiceName:"", deep:true };
+try { Object.assign(prefs, JSON.parse(localStorage.getItem("rocket-coder-prefs-v1") || "{}") || {}); } catch (e) {}
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const MALE = /(male|daniel|aaron|arthur|fred|david|guy|ryan|george|james|thomas|oliver|rishi|gordon|reed|eddy|rocko|mark|x-iom|x-iol|x-rjs|x-gbd|x-aub|x-ene)/i;
+function speak(text){
+  if (!canSpeak) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[“”🏳️]/gu, ""));
+    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    const v = vs.find(x => x.name === prefs.voiceName) || vs.find(x => MALE.test(x.name) && !/female/i.test(x.name));
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+    u.rate = 0.92; u.pitch = prefs.deep ? 0.7 : 1; speechSynthesis.speak(u);
+  } catch (e) {}
+}
+const esc = t => t.replace(/&/g, "&amp;");
+function fmt(text, bool){
+  let h = esc(text);
+  h = h.replace(/<([^<>]*)>/g, (_, inner) => `\u0001${inner}\u0002`);
+  h = h.replace(/\[([^\]]*)\]/g, '<span class="dd">$1 ▾</span>').replace(/\(([^)]*)\)/g, '<span class="num">$1</span>');
+  return h.replace(/\u0001/g, '<span class="bool">').replace(/\u0002/g, "</span>").replace(/⚑/g, '<span style="color:#0b7d32;font-size:1.25em;line-height:1" aria-label="green flag">⚑</span>');
+}
+function block(b){
+  if (b[0] === "c") return `<div class="c"><div class="b ct">${fmt(b[1])}</div><div class="in">${b[2].map(block).join("")}</div><div class="end"></div></div>`;
+  return `<div class="b ${b[0]}">${fmt(b[1])}</div>`;
+}
+const plain = html => html.replace(/<[^>]+>/g, "");
+const ALL = PARTS.flatMap(p => p.steps);
+function render(){
+  let n = 0;
+  $("steps").innerHTML = PARTS.map((p, pi) => `<h2 class="part">Part ${pi + 1}: ${p.name}<small>${p.sub}</small></h2>` + p.steps.map(s => {
+    const i = n++, d = !!done[i];
+    return `<section class="step${d ? " done" : ""}" data-i="${i}"><div class="step-head"><span class="n" aria-hidden="true">${d ? "✓" : i + 1}</span>` +
+      `<p>${s.t}</p>${canSpeak ? `<button class="say" data-say="${i}" aria-label="Read step ${i + 1} to me">🔊</button>` : "<span></span>"}</div>` +
+      (s.where ? `<p class="where">${s.where}</p>` : "") +
+      (s.code ? `<div class="code" role="img" aria-label="Picture of the blocks to build">${s.code.map(st => `<div class="stack">${st.map(block).join("")}</div>`).join("")}</div>` : "") +
+      (s.idea ? `<p class="idea">💡 ${s.idea}</p>` : "") +
+      `<button class="tick" data-tick="${i}" aria-pressed="${d}">${d ? "✓ Done" : "I did it!"}</button></section>`;
+  }).join("")).join("") +
+    `<h2 class="part">Make it yours<small>Pick any idea. It is your game now!</small></h2><section class="ideas"><ul>${IDEAS.map(t => `<li>${t}</li>`).join("")}</ul></section>`;
+  const c = ALL.filter((_, i) => done[i]).length;
+  $("title").textContent = `Captain ${NAME}’s Game Maker Mission`;
+  $("lead").textContent = c === 0 ? "You solved the puzzles. Now build your own game, step by step!" : c === ALL.length ? "Mission complete. You are a game maker!" : "Keep going, Captain. Your game is growing!";
+  $("fill").style.width = (100 * c / ALL.length) + "%";
+  $("count").textContent = `${c} of ${ALL.length} steps done`;
+  $("badge").hidden = c !== ALL.length; $("badgeTitle").textContent = `Game Maker ${NAME}`;
+}
+function confetti(n){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"); box.className = "confetti";
+  const cols = ["#ffcf33", "#ff6f83", "#6cb6ff", "#2fd6ad", "#a56bff", "#ffffff"];
+  for (let i = 0; i < n; i++){ const p = document.createElement("i");
+    p.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${Math.random() * .5}s;animation-duration:${1.6 + Math.random() * 1.4}s;--r:${Math.random() * 720 - 360}deg;--x:${Math.random() * 120 - 60}px`;
+    box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3800);
+}
+$("steps").addEventListener("click", e => {
+  const s = e.target.closest("[data-say]"), t = e.target.closest("[data-tick]");
+  if (s){ const st = ALL[+s.dataset.say]; return speak(plain(st.t) + (st.idea ? " " + st.idea : "")); }
+  if (!t) return;
+  const i = +t.dataset.tick; if (done[i]) delete done[i]; else done[i] = true;
+  try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (err) {}
+  const all = ALL.every((_, k) => done[k]); render();
+  if (done[i]) { confetti(all ? 150 : 25); if (all) { speak(`Mission complete! You are a game maker, Captain ${NAME}!`); $("badge").scrollIntoView({ block:"center" }); } }
+});
+render();
+</script>
+</body>
+</html>
